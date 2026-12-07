@@ -24,7 +24,7 @@ side of that pipeline: fetch the file, filter out what's already handled, show t
 - **`resolved: true` on the flag itself.** George tapped "Mark addressed" in the app. This
   is shared state; it's in the same file you just fetched.
 - **The flag's id appears in the local ledger** at
-  `C:\Users\gwigh\.claude\projects\C--Users-gwigh-My-Drive--georgewight03-gmail-com--Hebrew-Learning\state\handled-flags.json`.
+  `C:\Users\gwigh\.hebrew-reader\state\handled-flags.json`.
   This is *my* bookkeeping, not his — I write to it after shipping a fix for something a
   flag named, and it's how a flag stops being re-shown even before he's opened the app to
   tap anything. My token is deliberately read-only (his choice), so I cannot write
@@ -53,7 +53,7 @@ the question and answer are in it. Group the report by kind.
   those out of the synced blob).
 - **Token:** a read-only, Contents-scoped, fine-grained GitHub PAT, stored in a plaintext
   file at
-  `C:\Users\gwigh\.claude\projects\C--Users-gwigh-My-Drive--georgewight03-gmail-com--Hebrew-Learning\secrets\hebrew-reader-sync-token.txt`.
+  `C:\Users\gwigh\.hebrew-reader\secrets\hebrew-reader-sync-token.txt`.
   This path is deliberately outside both the memory folder and this Drive-synced project
   directory — never git-tracked, never touches Drive. Read the file to get the token;
   never print it, never write it into any file inside this repo, never echo it back to
@@ -68,7 +68,7 @@ the question and answer are in it. Group the report by kind.
    that path, but `open()` from plain `python` needs a real `C:\...` path to read it back):
 
    ```bash
-   TOKEN=$(cat "/c/Users/gwigh/.claude/projects/C--Users-gwigh-My-Drive--georgewight03-gmail-com--Hebrew-Learning/secrets/hebrew-reader-sync-token.txt")
+   TOKEN=$(cat "/c/Users/gwigh/.hebrew-reader/secrets/hebrew-reader-sync-token.txt")
    curl -s -w "\ncode:%{http_code}\n" \
      -H "Authorization: Bearer $TOKEN" \
      -H "Accept: application/vnd.github+json" \
@@ -95,7 +95,7 @@ the question and answer are in it. Group the report by kind.
    sha:
 
    ```bash
-   TOKEN=$(cat "/c/Users/gwigh/.claude/projects/C--Users-gwigh-My-Drive--georgewight03-gmail-com--Hebrew-Learning/secrets/hebrew-reader-sync-token.txt")
+   TOKEN=$(cat "/c/Users/gwigh/.hebrew-reader/secrets/hebrew-reader-sync-token.txt")
    SHA=$(python -c "import json,io;print(json.load(io.open(r'<SCRATCH>\hvr_progress_raw.json',encoding='utf-8'))['sha'])")
    curl -s -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
      "https://api.github.com/repos/George-Wightman/hebrew-reader-sync/git/blobs/$SHA" \
@@ -150,7 +150,7 @@ the question and answer are in it. Group the report by kind.
 
    ledger = {}
    try:
-       ledger = json.load(open(r'C:\Users\gwigh\.claude\projects\C--Users-gwigh-My-Drive--georgewight03-gmail-com--Hebrew-Learning\state\handled-flags.json', encoding='utf-8'))
+       ledger = json.load(open(r'C:\Users\gwigh\.hebrew-reader\state\handled-flags.json', encoding='utf-8'))
    except FileNotFoundError:
        pass
 

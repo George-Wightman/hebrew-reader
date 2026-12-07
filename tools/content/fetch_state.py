@@ -9,8 +9,7 @@ printed. The repo is public: this refuses to write anywhere inside it.
 import base64, gzip, json, os, sys, urllib.request
 
 TOKEN_PATH = os.path.expanduser(
-    r"~\.claude\projects\C--Users-gwigh-My-Drive--georgewight03-gmail-com--Hebrew-Learning"
-    r"\secrets\hebrew-reader-sync-token.txt")
+    r"~\.hebrew-reader\secrets\hebrew-reader-sync-token.txt")
 API = "https://api.github.com/repos/George-Wightman/hebrew-reader-sync"
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
